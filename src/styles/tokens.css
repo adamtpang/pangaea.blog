@@ -38,30 +38,29 @@
    ============================================================ */
 
 :root {
-  /* Sampled from the spring-green risograph ground, then lifted
-     just enough that a page of type can breathe. Terracotta is the
-     line work: links, numbers, the progress fill. White is the
-     highlight, used for the meter track and inset surfaces.
-     Text colors are the same brown family, darkened to clear WCAG AA
-     on this ground. Do not reintroduce a second accent. */
-  --paper: #c3d398;
-  --paper-2: #d5e4b8;
-  --paper-3: #e7ecd6;
-  --surface: #f7f4ea;
+  /* Option A, chosen by Adam on 2026-11-30: one cream page on every
+     route, green ink. Each essay's photo brings its own colour, so the
+     ground stays quiet. Green is the line work: links, essay numbers,
+     the progress fill. All text colors clear WCAG AA on this paper.
+     Do not reintroduce a second accent. */
+  --paper: #f4f0e6;
+  --paper-2: #ece6d8;
+  --paper-3: #e3dccb;
+  --surface: #fbf9f3;
 
-  --ink: #2c241c; /* 9.5:1 on paper */
-  --ink-soft: #3f3228; /* ~7.6:1 */
-  --ink-mute: #5c4034; /* 5.8:1, dates and counts */
+  --ink: #1f211c; /* 14:1 on paper */
+  --ink-soft: #33352e; /* ~11:1 */
+  --ink-mute: #5e5d54; /* 5.9:1, dates and counts */
 
-  --accent: #8f3d2c; /* terracotta line, 4.5:1 on paper */
-  --accent-deep: #6e2e22;
-  --accent-tint: #ead9cf;
+  --accent: #3d6b3a; /* green line, 5.5:1 on paper */
+  --accent-deep: #2c5129;
+  --accent-tint: #d9e5cf;
 
-  --gold: #8f3d2c;
-  --gold-soft: #c48978;
+  --gold: #3d6b3a;
+  --gold-soft: #9fbf8f;
 
-  --rule: #c9b39a;
-  --rule-soft: #d7c7b4;
+  --rule: #ddd6c6;
+  --rule-soft: #e7e1d3;
 
   /* --- Page texture ---------------------------------------- */
   /* Two warm washes; pulled out as tokens so the dark theme can dim
@@ -188,12 +187,12 @@
     --ink-soft: #e4d8c8;
     --ink-mute: #cbbba8;
 
-    --accent: #e7b5a6;
-    --accent-deep: #f3d2c6;
-    --accent-tint: #3a2a24;
+    --accent: #a8cf92;
+    --accent-deep: #c6e2b6;
+    --accent-tint: #2a3a24;
 
-    --gold: #e7b5a6;
-    --gold-soft: #8a5a4c;
+    --gold: #a8cf92;
+    --gold-soft: #5f7f52;
 
     --rule: #3d4a34;
     --rule-soft: #31402c;
@@ -225,12 +224,12 @@
   --ink-soft: #e4d8c8;
   --ink-mute: #cbbba8;
 
-  --accent: #e7b5a6;
-  --accent-deep: #f3d2c6;
-  --accent-tint: #3a2a24;
+  --accent: #a8cf92;
+  --accent-deep: #c6e2b6;
+  --accent-tint: #2a3a24;
 
-  --gold: #e7b5a6;
-  --gold-soft: #8a5a4c;
+  --gold: #a8cf92;
+  --gold-soft: #5f7f52;
 
   --rule: #3d4a34;
   --rule-soft: #31402c;

@@ -2,51 +2,52 @@
 import Base from '../../layouts/Base.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { Spotify } from '../../components/embeds';
-import { publishedPosts } from '../../lib/posts';
-import { paletteForPublicImage, paletteStyle } from '../../lib/palette';
+import { publishedPosts, ESSAY_GOAL } from '../../lib/posts';
+import { paletteForPublicImage } from '../../lib/palette';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, posts },
   }));
 }
 
 interface Props {
   post: CollectionEntry<'posts'>;
+  posts: CollectionEntry<'posts'>[];
 }
 
-const { post } = Astro.props;
+const { post, posts } = Astro.props;
 const { Content } = await render(post);
 const { data } = post;
 const image = data.image || data.cover;
+// The page keeps one cream ground (option A). The photo's palette only
+// picks a light or dark Spotify player so the song matches the picture.
 const palette = image ? await paletteForPublicImage(image) : null;
 const world = Boolean(image || data.song);
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const pad = (n: number) => String(n).padStart(3, '0');
+
+// Neighbours by essay number. A side that does not exist is left out.
+const numbered = posts
+  .filter((p) => p.data.number !== undefined)
+  .sort((a, b) => (a.data.number ?? 0) - (b.data.number ?? 0));
+const at = numbered.findIndex((p) => p.id === post.id);
+const prev = at > 0 ? numbered[at - 1] : undefined;
+const next = at >= 0 && at < numbered.length - 1 ? numbered[at + 1] : undefined;
+
+const head = {
+  number: data.number !== undefined ? pad(data.number) : undefined,
+  date: fmt(data.date),
+  iso: data.date.toISOString().slice(0, 10),
+};
 ---
 
-<Base
-  title={`${data.title} · Pangaea`}
-  description={data.blurb}
-  world={world}
-  palette={palette ? paletteStyle(palette) : undefined}
->
+<Base title={`${data.title} · Pangaea`} description={data.blurb} world={world}>
   <article class:list={['post', { world }]}>
-    <header>
-      <h1>{data.title}</h1>
-      <p class="post-meta">
-        {data.number !== undefined && (
-          <span class="num">{String(data.number).padStart(3, '0')}</span>
-        )}
-        <time datetime={data.date.toISOString().slice(0, 10)}>{fmt(data.date)}</time>
-      </p>
-    </header>
-
-    {data.blurb && <p class="prose blurb-line"><em>{data.blurb}</em></p>}
-
     {world ? (
       <div class="world-stage">
         <div class="world-media">
@@ -61,19 +62,50 @@ const fmt = (d: Date) =>
             </div>
           )}
         </div>
-        <div class="prose world-copy">
-          <Content />
+        <div class="world-copy">
+          <header>
+            <h1>{data.title}</h1>
+            <p class="post-meta">
+              {head.number && <span class="num">{head.number}</span>}
+              <time datetime={head.iso}>{head.date}</time>
+            </p>
+          </header>
+          {data.blurb && <p class="blurb-line"><em>{data.blurb}</em></p>}
+          <div class="prose">
+            <Content />
+          </div>
+          <footer class="essay-end">
+            <p class="end-mark" aria-hidden="true">🌍</p>
+            {head.number && <p class="end-count">{head.number} / {ESSAY_GOAL}</p>}
+            {(prev || next) && (
+              <nav class="end-nav" aria-label="More essays">
+                {prev && <a class="prev" href={`/posts/${prev.id}/`}>&larr; {pad(prev.data.number ?? 0)} {prev.data.title}</a>}
+                {next && <a class="next" href={`/posts/${next.id}/`}>{pad(next.data.number ?? 0)} {next.data.title} &rarr;</a>}
+              </nav>
+            )}
+            <p class="end-follow"><a href="/">All essays</a> · New essays by <a href="/rss.xml">RSS</a></p>
+          </footer>
         </div>
       </div>
     ) : (
-      <div class="prose">
-        <Content />
-      </div>
+      <>
+        <header>
+          <h1>{data.title}</h1>
+          <p class="post-meta">
+            {head.number && <span class="num">{head.number}</span>}
+            <time datetime={head.iso}>{head.date}</time>
+          </p>
+        </header>
+        {data.blurb && <p class="prose blurb-line"><em>{data.blurb}</em></p>}
+        <div class="prose">
+          <Content />
+        </div>
+        <footer class="essay-end">
+          {head.number && <p class="end-count">{head.number} / {ESSAY_GOAL}</p>}
+          <p class="end-follow"><a href="/">All essays</a> · New essays by <a href="/rss.xml">RSS</a></p>
+        </footer>
+      </>
     )}
-
-    <p class="meta back">
-      <a href="/">All essays</a>
-    </p>
   </article>
   {world && (
     <script is:inline define:vars={{ slug: post.id }}>

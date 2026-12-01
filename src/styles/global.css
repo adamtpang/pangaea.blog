@@ -52,7 +52,7 @@ main {
 body.world header.site,
 body.world main,
 body.world footer.site {
-  max-width: 68rem;
+  max-width: 1080px;
 }
 body.world header.site {
   padding-top: 0.85rem;
@@ -170,12 +170,15 @@ header.site {
 }
 header.site .brand {
   font-family: var(--display);
-  font-weight: 460;
-  font-size: 0.95rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
   text-decoration: none;
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
 }
 header.site .brand:hover {
   color: var(--accent);
@@ -184,14 +187,15 @@ header.site .brand:hover {
 }
 header.site nav {
   font-family: var(--serif);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
 }
 header.site nav a {
   margin-left: 1.25rem;
   color: var(--ink-soft);
   text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 header.site nav a:hover,
 header.site nav a[aria-current='page'] {
@@ -220,6 +224,9 @@ footer.site .footer-mark {
 footer.site a {
   color: var(--ink-mute);
   text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 footer.site a:hover {
   color: var(--accent);
@@ -921,18 +928,29 @@ article.post .post-song {
   max-width: 22rem;
 }
 
-/* An essay as one world: picture, song, and the writing. */
+/* An essay as one world: picture, song, and the writing (option A).
+   Desktop: one centred object, media pinned on the left, the title and
+   essay on the right so the photo's top lines up with the title.
+   Phone: photo, song, then the essay. */
+article.post header h1 {
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+article.post .prose p {
+  text-wrap: pretty;
+}
 article.post.world header h1 {
-  font-size: clamp(1.7rem, 1.35rem + 1.1vw, 2.15rem);
-  margin-bottom: 0.1rem;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+  line-height: 1.05;
+  margin: 0 0 0.35rem;
 }
 article.post.world .post-meta {
-  margin-bottom: 0.7rem;
+  margin-bottom: 1.4rem;
 }
 .world-stage {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 .world-media {
   display: flex;
@@ -941,52 +959,92 @@ article.post.world .post-meta {
 }
 article.post.world .post-cover {
   margin: 0;
-  background: var(--player, var(--surface));
 }
 article.post.world .post-cover img {
   width: 100%;
+  height: auto;
   max-height: 62vh;
   object-fit: cover;
   object-position: center 22%;
   border-radius: 0;
 }
 .world-player {
-  background: var(--player, var(--surface));
-  padding: 0.45rem;
+  width: 100%;
 }
-.world-copy > :first-child {
-  margin-top: 0;
+.world-copy {
+  min-width: 0;
 }
-article.post .back {
-  margin-top: 0.85rem;
-  margin-bottom: 0;
+.world-copy .prose {
+  max-width: 62ch;
+}
+.world-copy .prose p {
+  margin: 0 0 0.9em;
+}
+.essay-end {
+  max-width: 62ch;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.essay-end p {
+  margin: 0;
+}
+.essay-end .end-mark {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.essay-end .end-count {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--land);
+  font-variant-numeric: tabular-nums;
+  margin: 0.5rem 0 0.75rem;
+}
+.essay-end .end-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.essay-end .end-nav .next {
+  margin-left: auto;
+}
+.essay-end .end-nav a,
+.essay-end .end-follow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.essay-end .end-follow {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 @media (min-width: 960px) {
+  body.world header.site,
+  body.world main,
+  body.world footer.site {
+    max-width: 1080px;
+  }
   .world-stage {
     display: grid;
-    grid-template-columns: minmax(16rem, 22rem) minmax(0, var(--measure));
-    gap: 1.75rem 2.25rem;
+    grid-template-columns: 400px minmax(0, 62ch);
+    gap: 3.75rem;
+    justify-content: center;
     align-items: start;
   }
+  .world-media {
+    position: sticky;
+    top: 1.5rem;
+  }
   article.post.world .post-cover img {
-    height: min(54vh, 30rem);
-    max-height: none;
-  }
-  .world-copy {
-    font-size: 0.98rem;
-    line-height: 1.4;
-  }
-  .world-copy p {
-    margin-bottom: 0.42rem;
+    max-height: calc(100vh - 9rem);
   }
 }
 @media (max-width: 640px) {
   article.post.world .post-cover img {
-    max-height: 48vh;
-  }
-  .world-copy {
-    font-size: 1.05rem;
-    line-height: 1.55;
+    max-height: 56vh;
   }
 }
 
@@ -1243,7 +1301,7 @@ article.post .back {
 @media (prefers-reduced-motion: no-preference) {
   .directory .thumb img.will-fade {
     opacity: 0;
-    transition: opacity var(--duration-slow) var(--ease);
+    transition: opacity 200ms var(--ease);
   }
   .directory .thumb img.will-fade.is-in {
     opacity: 1;
@@ -1312,5 +1370,17 @@ article.post .back {
   }
   body.world header.site {
     padding-top: 1.25rem;
+  }
+}
+
+/* People who ask for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -60,7 +60,7 @@ const pad = (n: number) => String(n).padStart(3, '0');
             {post.data.number !== undefined && <span class="num">{pad(post.data.number)}</span>}
             <span class="title">{post.data.title}</span>
             <span class="row-meta">
-              <time datetime={isoDate(updated)}>Updated {formatDate(updated)}</time>
+              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
               <span class="views" data-view-slug={post.id} hidden></span>
             </span>
           </span>
